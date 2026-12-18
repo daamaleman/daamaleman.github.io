@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 import { ArrowUpRight, Award } from 'lucide-react'
-import { featured } from '../data'
+import { useData, useLang } from '../i18n'
 import { Laptop, Phone } from '../components/devices'
 import { Chip, MaskLines, Reveal, SectionLabel, ease } from '../components/ui'
 import { VitalTraceDashboard, VitalTraceMobile } from '../screens/VitalTrace'
@@ -59,6 +59,7 @@ function VitalTraceStage({ project }) {
 }
 
 function PioStage({ project }) {
+  const { t } = useLang()
   const ref = useRef(null)
   const m = useStageMotion(ref)
   return (
@@ -80,7 +81,7 @@ function PioStage({ project }) {
         >
           <img src={pioSmall} alt="" className="w-[18%]" />
           <div className="font-nunito text-[clamp(8px,0.85vw,12px)] leading-tight">
-            <b>Pío</b><br />Tu profe te asignó «El semáforo de la calma»
+            <b>Pío</b><br />{t('Tu profe te asignó «El semáforo de la calma»', 'Your teacher assigned you “The calm traffic light”')}
           </div>
         </motion.div>
         <motion.img
@@ -121,6 +122,7 @@ function MyPetMatchStage({ project }) {
 }
 
 function SolmaforoStage({ project }) {
+  const { t } = useLang()
   const ref = useRef(null)
   const m = useStageMotion(ref)
   const feed = useUvFeed(m.active)
@@ -140,7 +142,7 @@ function SolmaforoStage({ project }) {
         </div>
         <motion.div className="absolute bottom-[6%] right-[4%] w-[44%] sm:w-[26%]" style={{ y: m.phoneY, rotate: m.phoneR }}>
           <SolmaforoDevice feed={feed} />
-          <div className="mt-2 text-center font-mono text-[10px] uppercase tracking-[.2em] text-white/40">prototipo físico</div>
+          <div className="mt-2 text-center font-mono text-[10px] uppercase tracking-[.2em] text-white/40">{t('prototipo físico', 'physical prototype')}</div>
         </motion.div>
       </Stage>
     </div>
@@ -150,6 +152,7 @@ function SolmaforoStage({ project }) {
 const stages = { vitaltrace: VitalTraceStage, pio: PioStage, mypetmatch: MyPetMatchStage, solmaforo: SolmaforoStage }
 
 function ProjectCase({ project }) {
+  const { t } = useLang()
   const S = stages[project.id]
   return (
     <article id={project.id} className="scroll-mt-24">
@@ -173,11 +176,11 @@ function ProjectCase({ project }) {
 
       <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
         <Reveal>
-          <div className="mb-3 font-mono text-[12px] uppercase tracking-[.16em] text-dim">El proyecto</div>
+          <div className="mb-3 font-mono text-[12px] uppercase tracking-[.16em] text-dim">{t('El proyecto', 'The project')}</div>
           <p className="text-[16px] leading-relaxed text-paper/85">{project.summary}</p>
         </Reveal>
         <Reveal delay={0.08}>
-          <div className="mb-3 font-mono text-[12px] uppercase tracking-[.16em] text-dim">Lo que hice</div>
+          <div className="mb-3 font-mono text-[12px] uppercase tracking-[.16em] text-dim">{t('Lo que hice', 'What I did')}</div>
           <ul className="space-y-3">
             {project.bullets.map((b) => (
               <li key={b} className="flex gap-3 text-[15px] leading-relaxed text-paper/75">
@@ -205,18 +208,26 @@ function ProjectCase({ project }) {
 }
 
 export default function Projects() {
+  const { t } = useLang()
+  const { featured } = useData()
   return (
     <section className="relative px-5 py-28 md:px-10 md:py-40">
       <div className="mx-auto max-w-[1400px]">
         <div className="mb-20 grid gap-8 md:mb-28 md:grid-cols-[1fr_1.4fr] md:items-end">
           <div>
-            <SectionLabel>Proyectos destacados</SectionLabel>
+            <SectionLabel>{t('Proyectos destacados', 'Featured projects')}</SectionLabel>
             <h2 className="mt-6 text-[clamp(40px,6vw,88px)] font-semibold leading-[0.95] tracking-[-0.045em]">
-              <MaskLines inView lines={['De la base', <span key="b">de datos a <span className="font-serif font-normal italic">la pantalla.</span></span>]} />
+              <MaskLines inView lines={t(
+                ['De la base', <span key="b">de datos a <span className="font-serif font-normal italic">la pantalla.</span></span>],
+                ['From the database', <span key="b">to <span className="font-serif font-normal italic">the screen.</span></span>],
+              )} />
             </h2>
           </div>
           <Reveal className="max-w-[520px] text-[17px] leading-relaxed text-muted md:justify-self-end">
-            Cuatro productos reales, construidos en equipo, en hackathons y en la universidad. En cada uno diseñé la arquitectura y escribí buena parte del código.
+            {t(
+              'Cuatro productos reales, construidos en equipo, en hackathons y en la universidad. En cada uno diseñé la arquitectura y escribí buena parte del código.',
+              'Four real products, built with teams at hackathons and at university. On each one I designed the architecture and wrote a good share of the code.',
+            )}
           </Reveal>
         </div>
 

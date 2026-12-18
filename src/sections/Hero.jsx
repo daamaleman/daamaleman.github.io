@@ -2,12 +2,18 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { MaskLines, Magnetic, ease } from '../components/ui'
-import { profile, languages } from '../data'
+import { languages } from '../data'
+import { useData, useLang } from '../i18n'
 import { Link } from '../router'
 
-const words = ['APIs REST', 'apps web', 'apps móviles', 'prototipos IoT']
+const rotatorWords = {
+  es: ['APIs REST', 'apps web', 'apps móviles', 'prototipos IoT'],
+  en: ['REST APIs', 'web apps', 'mobile apps', 'IoT prototypes'],
+}
 
 function Rotator() {
+  const { lang } = useLang()
+  const words = rotatorWords[lang]
   const [i, setI] = useState(0)
   useEffect(() => {
     const t = setInterval(() => setI((x) => (x + 1) % words.length), 2200)
@@ -63,6 +69,8 @@ function TraceLine() {
 }
 
 export default function Hero() {
+  const { t } = useLang()
+  const { profile } = useData()
   const mx = useMotionValue(50)
   const my = useMotionValue(40)
   const sx = useSpring(mx, { stiffness: 60, damping: 20 })
@@ -95,10 +103,10 @@ export default function Hero() {
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2, duration: 1 }}
           className="flex flex-wrap items-center justify-between gap-3 font-mono text-[12px] uppercase tracking-[.18em] text-muted"
         >
-          <span>Portafolio · 2026</span>
+          <span>{t('Portafolio', 'Portfolio')} · 2026</span>
           <span className="flex items-center gap-2">
             <span className="relative flex h-2 w-2"><span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-70" /><span className="relative h-2 w-2 rounded-full bg-accent" /></span>
-            Disponible para trabajar · remoto o presencial
+            {t('Disponible para trabajar · remoto o presencial', 'Open to work · remote or on-site')}
           </span>
         </motion.div>
 
@@ -124,8 +132,8 @@ export default function Hero() {
         <div className="mt-auto grid gap-10 pt-6 md:grid-cols-[1.2fr_1fr] md:items-end">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1, duration: 0.9, ease }}>
             <p className="text-[clamp(22px,2.6vw,36px)] leading-[1.15] tracking-[-0.02em]">
-              Desarrollador backend, web & IoT. <br className="hidden sm:block" />
-              Construyo <Rotator />
+              {t('Desarrollador backend, web & IoT.', 'Backend, web & IoT developer.')} <br className="hidden sm:block" />
+              {t('Construyo', 'I build')} <Rotator />
             </p>
             <p className="mt-5 max-w-[520px] text-[16px] leading-relaxed text-muted">{profile.intro}</p>
           </motion.div>
@@ -135,13 +143,13 @@ export default function Hero() {
           >
             <Magnetic>
               <Link to="proyectos" className="group inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3.5 text-[15px] font-medium text-ink transition-colors hover:bg-accent">
-                Ver proyectos
+                {t('Ver proyectos', 'View projects')}
                 <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
               </Link>
             </Magnetic>
             <Magnetic>
               <Link to="contacto" className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-[15px] font-medium transition-colors hover:border-white/40">
-                Contáctame
+                {t('Contáctame', 'Get in touch')}
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </Magnetic>

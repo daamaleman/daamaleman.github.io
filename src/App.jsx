@@ -9,9 +9,9 @@ import NexCore, { WhatsappIcon } from './sections/NexCore'
 import { FeaturedPreview, HireBand } from './sections/Home'
 import { Contact, Experience, OtherProjects, Skills } from './sections/Rest'
 import { Footer, NextPage } from './components/PageEnd'
-import { whatsapp } from './data'
 import { ease } from './components/ui'
 import { Link, pages, scroller, scrollToEl, scrollToTop, useRoute } from './router'
+import { LangProvider, useData, useLang } from './i18n'
 
 const pageViews = {
   inicio: () => (
@@ -20,7 +20,7 @@ const pageViews = {
       <About />
       <FeaturedPreview />
       <HireBand />
-      <NextPage to="proyectos" hint="los casos completos" />
+      <NextPage to="proyectos" hint={{ es: 'los casos completos', en: 'the full case studies' }} />
     </>
   ),
   proyectos: () => (
@@ -34,7 +34,7 @@ const pageViews = {
     <>
       <Experience />
       <Skills />
-      <NextPage to="nexcore" hint="mi empresa freelance" />
+      <NextPage to="nexcore" hint={{ es: 'mi empresa freelance', en: 'my freelance company' }} />
     </>
   ),
   nexcore: () => (
@@ -46,7 +46,30 @@ const pageViews = {
   contacto: () => <Contact />,
 }
 
+/** Selector ES / EN del menú. */
+function LangSwitch({ className = '' }) {
+  const { lang, setLang, t } = useLang()
+  return (
+    <div role="group" aria-label={t('Idioma', 'Language')} translate="no" className={`relative flex rounded-full border border-white/15 p-0.5 font-mono text-[12px] ${className}`}>
+      {['es', 'en'].map((l) => (
+        <button
+          key={l}
+          onClick={() => setLang(l)}
+          aria-pressed={lang === l}
+          className={`relative rounded-full px-2.5 py-1.5 uppercase transition-colors ${lang === l ? 'text-ink' : 'text-paper/65 hover:text-paper'}`}
+        >
+          {lang === l && (
+            <motion.span layoutId="lang-pill" className="absolute inset-0 rounded-full bg-paper" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
+          )}
+          <span className="relative">{l}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
 function Nav({ page }) {
+  const { lang, t } = useLang()
   const { scrollY } = useScroll()
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -78,14 +101,17 @@ function Nav({ page }) {
                 {page === p.id && (
                   <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-white/10" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
                 )}
-                <span className="relative">{p.label}</span>
+                <span className="relative">{p.label[lang]}</span>
               </Link>
             ))}
           </div>
-          <Link to="contacto" className={`hidden rounded-full px-4 py-2 text-[14px] font-medium transition-colors md:inline-block ${page === 'contacto' ? 'bg-accent text-ink' : 'bg-paper text-ink hover:bg-accent'}`}>Contacto</Link>
-          <button aria-label={open ? 'Cerrar menú' : 'Abrir menú'} onClick={() => setOpen((o) => !o)} className="grid h-9 w-9 place-items-center rounded-full border border-white/15 md:hidden">
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+          <div className="flex items-center gap-2">
+            <LangSwitch />
+            <Link to="contacto" className={`hidden rounded-full px-4 py-2 text-[14px] font-medium transition-colors md:inline-block ${page === 'contacto' ? 'bg-accent text-ink' : 'bg-paper text-ink hover:bg-accent'}`}>{t('Contacto', 'Contact')}</Link>
+            <button aria-label={open ? t('Cerrar menú', 'Close menu') : t('Abrir menú', 'Open menu')} onClick={() => setOpen((o) => !o)} className="grid h-9 w-9 place-items-center rounded-full border border-white/15 md:hidden">
+              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </nav>
       </motion.header>
       <AnimatePresence>
@@ -100,7 +126,7 @@ function Nav({ page }) {
             {pages.map((p, i) => (
               <motion.div key={p.id} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 + i * 0.06, ease }}>
                 <Link to={p.id} className={`flex items-baseline justify-between border-b hairline py-4 text-[40px] font-semibold tracking-[-0.04em] ${page === p.id ? 'text-accent' : ''}`}>
-                  {p.label}
+                  {p.label[lang]}
                   <span className="font-mono text-[12px] text-dim">0{i + 1}</span>
                 </Link>
               </motion.div>
@@ -141,12 +167,14 @@ function Curtain({ label }) {
 
 function WhatsappFab() {
   const [hover, setHover] = useState(false)
+  const { whatsapp } = useData()
+  const { t } = useLang()
   return (
     <motion.a
       href={whatsapp.href}
       target="_blank"
       rel="noreferrer"
-      aria-label="Escríbeme por WhatsApp"
+      aria-label={t('Escríbeme por WhatsApp', 'Message me on WhatsApp')}
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 1.8, type: 'spring', stiffness: 260, damping: 18 }}
@@ -165,7 +193,7 @@ function WhatsappFab() {
             transition={{ duration: 0.25, ease }}
             className="mr-3 hidden whitespace-nowrap rounded-full border border-white/10 bg-ink/90 px-4 py-2 text-[14px] backdrop-blur md:block"
           >
-            ¿Hablamos? <span className="text-muted">Escríbeme por WhatsApp</span>
+            {t('¿Hablamos?', "Let's talk?")} <span className="text-muted">{t('Escríbeme por WhatsApp', 'Message me on WhatsApp')}</span>
           </motion.span>
         )}
       </AnimatePresence>
@@ -182,6 +210,15 @@ function WhatsappFab() {
 }
 
 export default function App() {
+  return (
+    <LangProvider>
+      <Site />
+    </LangProvider>
+  )
+}
+
+function Site() {
+  const { lang } = useLang()
   const route = useRoute()
   const first = useRef(true)
   const { scrollYProgress } = useScroll()
@@ -200,8 +237,8 @@ export default function App() {
   // Page titles, for the browser tab.
   useEffect(() => {
     const p = pages.find((x) => x.id === route.page)
-    document.title = route.page === 'inicio' ? 'Diedereich Alemán — Backend, Web & IoT' : `${p.label} — Diedereich Alemán`
-  }, [route.page])
+    document.title = route.page === 'inicio' ? 'Diedereich Alemán — Backend, Web & IoT' : `${p.label[lang]} — Diedereich Alemán`
+  }, [route.page, lang])
 
   // Scroll to a project when the link points at one (e.g. #vitaltrace).
   useEffect(() => {
@@ -213,7 +250,7 @@ export default function App() {
   useEffect(() => { first.current = false }, [])
 
   const View = pageViews[route.page]
-  const label = pages.find((p) => p.id === route.page).label
+  const label = pages.find((p) => p.id === route.page).label[lang]
 
   return (
     <MotionConfig reducedMotion="user">

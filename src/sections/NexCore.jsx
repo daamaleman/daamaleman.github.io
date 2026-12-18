@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useInView, useScroll, useTransform } from 'motion/react'
 import { ArrowUpRight, Check, Cpu, Database, Globe, Monitor, Smartphone } from 'lucide-react'
-import { nexcore, whatsapp } from '../data'
+import { useData, useLang } from '../i18n'
 import { Chip, Magnetic, MaskLines, Reveal, SectionLabel, ease } from '../components/ui'
 import { Phone } from '../components/devices'
 import { NexCoreInstagram } from '../screens/NexCoreIG'
@@ -106,6 +106,8 @@ function ServiceCard({ s, i }) {
 }
 
 export default function NexCore() {
+  const { t } = useLang()
+  const { nexcore, whatsapp } = useData()
   const photoRef = useRef(null)
   const { scrollYProgress } = useScroll({ target: photoRef, offset: ['start end', 'end start'] })
   const photoY = useTransform(scrollYProgress, [0, 1], [90, -60])
@@ -121,7 +123,7 @@ export default function NexCore() {
       <div className="relative mx-auto max-w-[1400px]">
         <div className="grid items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
           <div>
-            <SectionLabel>Mi empresa</SectionLabel>
+            <SectionLabel>{t('Mi empresa', 'My company')}</SectionLabel>
 
             <Reveal className="mt-10 flex items-center gap-4">
               <NexCoreMark className="h-[72px] w-[72px] md:h-[88px] md:w-[88px]" />
@@ -136,21 +138,30 @@ export default function NexCore() {
             <h2 className="mt-10 text-[clamp(40px,5.6vw,84px)] font-semibold leading-[0.95] tracking-[-0.045em]">
               <MaskLines
                 inView
-                lines={['Transformando', <span key="i" style={{ color: cyan }}>ideas en código.</span>]}
+                lines={t(
+                  ['Transformando', <span key="i" style={{ color: cyan }}>ideas en código.</span>],
+                  ['Turning ideas', <span key="i" style={{ color: cyan }}>into code.</span>],
+                )}
               />
             </h2>
             <Reveal delay={0.1} className="mt-6 max-w-[560px] text-[17px] leading-relaxed text-muted">
-              Con NexCore trabajo como desarrollador freelance para pequeñas empresas. Hago software a la medida, desde la primera reunión hasta la entrega, con el mismo rigor de mis proyectos más grandes.
+              {t(
+                'Con NexCore trabajo como desarrollador freelance para pequeñas empresas. Hago software a la medida, desde la primera reunión hasta la entrega, con el mismo rigor de mis proyectos más grandes.',
+                'Through NexCore I work as a freelance developer for small businesses. I build custom software, from the first meeting to delivery, with the same rigor as my biggest projects.',
+              )}
             </Reveal>
             <Reveal delay={0.15} className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-paper/75">
-              {['Todo hecho a la medida', 'Sin costos ocultos', 'Entrega con garantía'].map((t) => (
-                <span key={t} className="flex items-center gap-2"><Check className="h-4 w-4" style={{ color: cyan }} />{t}</span>
+              {t(
+                ['Todo hecho a la medida', 'Sin costos ocultos', 'Entrega con garantía'],
+                ['Fully custom-built', 'No hidden costs', 'Guaranteed delivery'],
+              ).map((item) => (
+                <span key={item} className="flex items-center gap-2"><Check className="h-4 w-4" style={{ color: cyan }} />{item}</span>
               ))}
             </Reveal>
             <Reveal delay={0.2} className="mt-9 flex flex-wrap gap-3">
               <Magnetic>
                 <a href={whatsapp.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-6 py-3.5 text-[15px] font-semibold text-[#06260f] transition-transform hover:scale-[1.03]">
-                  <WhatsappIcon className="h-[18px] w-[18px]" /> Cotizar por WhatsApp
+                  <WhatsappIcon className="h-[18px] w-[18px]" /> {t('Cotizar por WhatsApp', 'Get a quote on WhatsApp')}
                 </a>
               </Magnetic>
               <Magnetic>
@@ -184,11 +195,11 @@ export default function NexCore() {
         </div>
 
         <Reveal className="mb-8 mt-24 flex items-end justify-between gap-6 border-b hairline pb-6">
-          <h3 className="text-[clamp(26px,3vw,40px)] font-semibold tracking-[-0.03em]">Lo que construyo para tu empresa</h3>
-          <span className="hidden font-mono text-[12px] uppercase tracking-[.16em] text-dim md:block">5 servicios</span>
+          <h3 className="text-[clamp(26px,3vw,40px)] font-semibold tracking-[-0.03em]">{t('Lo que construyo para tu empresa', 'What I build for your business')}</h3>
+          <span className="hidden font-mono text-[12px] uppercase tracking-[.16em] text-dim md:block">{nexcore.services.length} {t('servicios', 'services')}</span>
         </Reveal>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {nexcore.services.map((s, i) => <ServiceCard key={s.title} s={s} i={i} />)}
+          {nexcore.services.map((s, i) => <ServiceCard key={s.id} s={s} i={i} />)}
         </div>
       </div>
     </section>

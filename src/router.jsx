@@ -5,12 +5,13 @@ import { useEffect, useState } from 'react'
  * can be shared and the browser back button works. Project ids also work as
  * links: #vitaltrace opens the Proyectos page and scrolls to that project.
  */
+// Los ids (el hash) son fijos; la etiqueta cambia con el idioma: p.label[lang].
 export const pages = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'proyectos', label: 'Proyectos' },
-  { id: 'experiencia', label: 'Experiencia' },
-  { id: 'nexcore', label: 'NexCore' },
-  { id: 'contacto', label: 'Contacto' },
+  { id: 'inicio', label: { es: 'Inicio', en: 'Home' } },
+  { id: 'proyectos', label: { es: 'Proyectos', en: 'Projects' } },
+  { id: 'experiencia', label: { es: 'Experiencia', en: 'Experience' } },
+  { id: 'nexcore', label: { es: 'NexCore', en: 'NexCore' } },
+  { id: 'contacto', label: { es: 'Contacto', en: 'Contact' } },
 ]
 
 const aliases = {

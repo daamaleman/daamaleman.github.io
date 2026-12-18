@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { ChevronDown, ChevronLeft, Bell, MoreHorizontal, Grid3x3, SquareUser, UserPlus, Link2 } from 'lucide-react'
 import { StatusBar } from '../components/devices'
+import { useLang } from '../i18n'
 import { NexCoreMark } from '../sections/NexCore'
 
 const cyan = '#00d4ff'
@@ -15,6 +16,7 @@ function Wordmark({ size = 14 }) {
 
 /** Instagram profile of @nexcore.dev, rebuilt from the screenshot. */
 export function NexCoreInstagram({ active }) {
+  const { t } = useLang()
   const fade = (d) => ({
     initial: { opacity: 0, y: 10 },
     animate: active ? { opacity: 1, y: 0 } : {},
@@ -55,11 +57,11 @@ export function NexCoreInstagram({ active }) {
 
       <motion.div {...fade(0.55)} className="mt-5 space-y-0.5 px-4 text-[14px] leading-snug">
         <div className="text-white/55">Software Company</div>
-        <div>💻 Desarrollo que hace crecer negocios</div>
-        <div>📱 Apps · 🌐 Web · ⚙️ Automatización</div>
-        <div>🤝 Soluciones para pequeñas empresas</div>
-        <div>📁 Portafolio &amp; Contacto ↓</div>
-        <div className="pt-1 font-semibold">See Translation</div>
+        <div>💻 {t('Desarrollo que hace crecer negocios', 'Development that grows businesses')}</div>
+        <div>📱 Apps · 🌐 Web · ⚙️ {t('Automatización', 'Automation')}</div>
+        <div>🤝 {t('Soluciones para pequeñas empresas', 'Solutions for small businesses')}</div>
+        <div>📁 {t('Portafolio & Contacto', 'Portfolio & Contact')} ↓</div>
+        {t(<div className="pt-1 font-semibold">See Translation</div>, null)}
         <div className="flex items-center gap-1.5 pt-1 font-semibold"><Link2 className="h-4 w-4 -rotate-45" /> github.com/daamaleman and 1 more</div>
         <div className="flex items-center gap-1.5 pt-1.5">
           <span className="grid h-4 w-4 place-items-center rounded-full border border-white text-[10px] font-bold">f</span>

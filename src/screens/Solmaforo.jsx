@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
+import { useLang } from '../i18n'
 
+// name y advice van como [es, en].
 export const LEVELS = [
-  { key: 'LOW', name: 'Bajo', max: 2.99, color: '#22c55e', advice: 'Exposición segura' },
-  { key: 'MODERATE', name: 'Moderado', max: 5.99, color: '#facc15', advice: 'Usar protector solar' },
-  { key: 'HIGH', name: 'Alto', max: 7.99, color: '#fb923c', advice: 'Buscar sombra en horas pico' },
-  { key: 'VERY HIGH', name: 'Muy alto', max: 10.99, color: '#ef4444', advice: 'Evitar exposición prolongada' },
-  { key: 'EXTREME', name: 'Extremo', max: 99, color: '#a855f7', advice: 'Evitar exposición al sol' },
+  { key: 'LOW', name: ['Bajo', 'Low'], max: 2.99, color: '#22c55e', advice: ['Exposición segura', 'Safe exposure'] },
+  { key: 'MODERATE', name: ['Moderado', 'Moderate'], max: 5.99, color: '#facc15', advice: ['Usar protector solar', 'Wear sunscreen'] },
+  { key: 'HIGH', name: ['Alto', 'High'], max: 7.99, color: '#fb923c', advice: ['Buscar sombra en horas pico', 'Seek shade at peak hours'] },
+  { key: 'VERY HIGH', name: ['Muy alto', 'Very high'], max: 10.99, color: '#ef4444', advice: ['Evitar exposición prolongada', 'Avoid prolonged exposure'] },
+  { key: 'EXTREME', name: ['Extremo', 'Extreme'], max: 99, color: '#a855f7', advice: ['Evitar exposición al sol', 'Avoid sun exposure'] },
 ]
 export const levelOf = (uv) => LEVELS.findIndex((l) => uv <= l.max)
 
@@ -49,6 +51,7 @@ function Gauge({ uv, color, size = 300, stroke = 22 }) {
 }
 
 export function SolmaforoDashboard({ feed }) {
+  const { t } = useLang()
   const { uv, history, level } = feed
   const L = LEVELS[level]
   const W = 620, H = 210
@@ -60,17 +63,17 @@ export function SolmaforoDashboard({ feed }) {
         <div className="flex items-center gap-3">
           <svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="8" fill="#ffc14d" />{Array.from({ length: 8 }).map((_, k) => <line key={k} x1="20" y1="3" x2="20" y2="8" stroke="#ffc14d" strokeWidth="2.5" strokeLinecap="round" transform={`rotate(${k * 45} 20 20)`} />)}</svg>
           <span className="text-[22px] font-bold">Solmáforo <span className="text-[#ffc14d]">UAM</span></span>
-          <span className="ml-3 text-[14px] text-[#8b93b0]">Dashboard en vivo</span>
+          <span className="ml-3 text-[14px] text-[#8b93b0]">{t('Dashboard en vivo', 'Live dashboard')}</span>
         </div>
         <span className="flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 font-mono text-[12px] text-[#8b93b0]">
           <span className="relative flex h-2 w-2"><span className="absolute inset-0 animate-ping rounded-full bg-[#22c55e]" /><span className="relative h-2 w-2 rounded-full bg-[#22c55e]" /></span>
-          socket conectado · uv_update
+          {t('socket conectado', 'socket connected')} · uv_update
         </span>
       </header>
 
       <div className="grid flex-1 grid-cols-[1fr_1.55fr] gap-5">
         <div className="flex flex-col items-center justify-between rounded-3xl border border-white/8 bg-[#111833] p-6">
-          <div className="self-start font-mono text-[12px] uppercase tracking-[.14em] text-[#8b93b0]">Índice UV actual</div>
+          <div className="self-start font-mono text-[12px] uppercase tracking-[.14em] text-[#8b93b0]">{t('Índice UV actual', 'Current UV index')}</div>
           <div className="relative mt-6">
             <Gauge uv={uv} color={L.color} />
             <div className="absolute inset-x-0 bottom-0 text-center">
@@ -81,16 +84,16 @@ export function SolmaforoDashboard({ feed }) {
           </div>
           <AnimatePresence mode="wait">
             <motion.div key={L.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="mt-4 text-center">
-              <div className="text-[22px] font-bold" style={{ color: L.color }}>{L.name}</div>
-              <div className="text-[14px] text-[#8b93b0]">{L.advice}</div>
+              <div className="text-[22px] font-bold" style={{ color: L.color }}>{t(...L.name)}</div>
+              <div className="text-[14px] text-[#8b93b0]">{t(...L.advice)}</div>
             </motion.div>
           </AnimatePresence>
         </div>
 
         <div className="flex flex-col rounded-3xl border border-white/8 bg-[#111833] p-6">
           <div className="flex items-center justify-between">
-            <div className="font-mono text-[12px] uppercase tracking-[.14em] text-[#8b93b0]">Historial · /graphs</div>
-            <div className="flex gap-3 text-[12px] text-[#8b93b0]">{LEVELS.map((l) => <span key={l.key} className="flex items-center gap-1"><span className="h-2 w-2 rounded-full" style={{ background: l.color }} />{l.name}</span>)}</div>
+            <div className="font-mono text-[12px] uppercase tracking-[.14em] text-[#8b93b0]">{t('Historial', 'History')} · /graphs</div>
+            <div className="flex gap-3 text-[12px] text-[#8b93b0]">{LEVELS.map((l) => <span key={l.key} className="flex items-center gap-1"><span className="h-2 w-2 rounded-full" style={{ background: l.color }} />{t(...l.name)}</span>)}</div>
           </div>
           <svg viewBox={`0 -10 ${W} ${H + 20}`} className="mt-5 w-full flex-1">
             {[3, 6, 8, 11].map((t) => <line key={t} x1="0" x2={W} y1={H - (t / 13) * H} y2={H - (t / 13) * H} stroke="#ffffff" strokeOpacity=".06" />)}
@@ -109,8 +112,8 @@ export function SolmaforoDashboard({ feed }) {
           {LEVELS.map((l, k) => (
             <div key={l.key} className="rounded-2xl border p-3 transition-colors duration-500" style={{ borderColor: k === level ? l.color : 'rgba(255,255,255,.08)', background: k === level ? `${l.color}1a` : '#111833' }}>
               <span className="block h-4 w-4 rounded-full transition-shadow duration-500" style={{ background: l.color, boxShadow: k === level ? `0 0 18px ${l.color}` : 'none', opacity: k === level ? 1 : 0.35 }} />
-              <div className="mt-3 text-[15px] font-bold">{l.name}</div>
-              <div className="font-mono text-[11px] text-[#8b93b0]">Relé D{k + 3}</div>
+              <div className="mt-3 text-[15px] font-bold">{t(...l.name)}</div>
+              <div className="font-mono text-[11px] text-[#8b93b0]">{t('Relé', 'Relay')} D{k + 3}</div>
             </div>
           ))}
         </div>
@@ -129,6 +132,7 @@ export function SolmaforoDashboard({ feed }) {
 
 /** The physical prototype: relay "traffic light" + OLED + gauge. */
 export function SolmaforoDevice({ feed }) {
+  const { t } = useLang()
   const { uv, level } = feed
   const L = LEVELS[level]
   return (
@@ -148,9 +152,9 @@ export function SolmaforoDevice({ feed }) {
       <div className="flex flex-1 flex-col gap-[6%]">
         <div className="rounded-[10%] border border-white/10 bg-black p-[7%] font-mono text-[clamp(7px,0.9vw,12px)] leading-[1.5] text-[#7dd3fc]">
           <div className="border-b border-[#7dd3fc]/25 pb-[3%] text-white/80">SOLMAFORO UAM</div>
-          <div className="mt-[4%]">V Neto: {(uv / 15 * 4.6).toFixed(3)}V</div>
+          <div className="mt-[4%]">{t('V Neto', 'Net V')}: {(uv / 15 * 4.6).toFixed(3)}V</div>
           <div className="text-[1.6em] font-bold text-[#bae6fd]">UV: {uv.toFixed(1)}</div>
-          <div>RIESGO: {L.key}<span className="caret">_</span></div>
+          <div>{t('RIESGO', 'RISK')}: {L.key}<span className="caret">_</span></div>
         </div>
         <div className="mt-auto text-center">
           <div className="font-mono text-[clamp(6px,0.7vw,10px)] uppercase tracking-[.2em] text-white/40">Arduino UNO R4 WiFi</div>

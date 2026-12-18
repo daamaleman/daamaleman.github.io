@@ -103,13 +103,14 @@ function PioStage({ project }) {
 }
 
 function MyPetMatchStage({ project }) {
+  const { t } = useLang()
   const ref = useRef(null)
   const m = useStageMotion(ref)
   return (
     <div ref={ref}>
       <Stage project={project}>
         <div className={laptopBox}>
-          <Laptop lid={m.lid} url="mypetmatch · inicio">
+          <Laptop lid={m.lid} url={t('mypetmatch · inicio', 'mypetmatch · home')}>
             <MyPetMatchWeb active={m.active} />
           </Laptop>
         </div>

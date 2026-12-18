@@ -74,7 +74,7 @@ export function SolmaforoDashboard({ feed }) {
           <div className="relative mt-6">
             <Gauge uv={uv} color={L.color} />
             <div className="absolute inset-x-0 bottom-0 text-center">
-              <motion.div key={uv} initial={{ opacity: 0.4, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-[64px] font-bold leading-none tracking-tight" style={{ color: L.color }}>
+              <motion.div key={uv} initial={{ opacity: 0.4, y: 6 }} animate={{ opacity: 1, y: 0 }} translate="no" className="text-[64px] font-bold leading-none tracking-tight" style={{ color: L.color }}>
                 {uv.toFixed(2)}
               </motion.div>
             </div>
@@ -114,7 +114,7 @@ export function SolmaforoDashboard({ feed }) {
             </div>
           ))}
         </div>
-        <div className="rounded-2xl border border-white/8 bg-[#060a16] p-4 font-mono text-[13px] leading-relaxed">
+        <div translate="no" className="rounded-2xl border border-white/8 bg-[#060a16] p-4 font-mono text-[13px] leading-relaxed">
           <div className="text-[#8b93b0]">POST /api/uv · 200</div>
           <div>{'{'}</div>
           <div className="pl-4">"uv_index": <span className="text-[#ffc14d]">{uv.toFixed(2)}</span>,</div>

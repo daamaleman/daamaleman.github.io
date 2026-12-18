@@ -58,7 +58,7 @@ export function Counter({ to, duration = 1.6 }) {
     const c = animate(0, to, { duration, ease, onUpdate: (x) => setV(Math.round(x)) })
     return () => c.stop()
   }, [inView, to, duration])
-  return <span ref={ref}>{v}</span>
+  return <span ref={ref} translate="no">{v}</span>
 }
 
 /** Pulls its child slightly toward the cursor. */

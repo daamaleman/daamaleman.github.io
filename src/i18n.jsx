@@ -5,12 +5,16 @@ import * as raw from './data'
  * Idioma del sitio (es / en).
  * - Los textos de data.js que cambian con el idioma se escriben como { es, en }.
  * - En los componentes: const { t } = useLang(); t('Hola', 'Hello').
- * - La elección se guarda en el navegador; la primera vez se usa el idioma del navegador.
+ * - En /en/ abre en inglés. En / se usa la elección guardada o, la primera vez, el idioma del navegador.
  */
 const KEY = 'lang'
 const LangContext = createContext(null)
 
+// La página /en/ (en/index.html) siempre abre en inglés.
+const isEnPath = () => /\/en(\/|\/index\.html)?$/.test(window.location.pathname)
+
 function initialLang() {
+  if (isEnPath()) return 'en'
   try {
     const saved = localStorage.getItem(KEY)
     if (saved === 'es' || saved === 'en') return saved

@@ -96,7 +96,10 @@ export const featured = [
       },
     ],
     stack: ['Supabase', 'PostgreSQL', 'Edge Functions', 'RLS', 'pg_cron', 'pgTAP', 'React', 'TanStack Query'],
-    links: [{ label: { es: 'Portal docente', en: 'Teacher portal' }, href: 'https://pio-portal.netlify.app' }],
+    links: [
+      { label: 'Landing', href: 'https://pio.vitaltrace.lat' },
+      { label: { es: 'Portal docente', en: 'Teacher portal' }, href: 'https://pio-portal.netlify.app' },
+    ],
   },
   {
     id: 'mypetmatch',
